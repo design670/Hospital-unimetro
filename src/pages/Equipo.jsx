@@ -85,8 +85,8 @@ export default function Equipo() {
                 </div>
                 {list.length > visibles && (
                   <div className="btn-row center" style={{ marginTop: 40 }}>
-                    <button type="button" className="btn btn-ghost" onClick={() => setVisibles((v) => v + POR_PAGINA)}>
-                      <span>Ver más especialistas ({list.length - visibles})</span><Icon name="plus" />
+                    <button type="button" className="btn btn-white btn-line btn-cta" onClick={() => setVisibles((v) => v + POR_PAGINA)}>
+                      <span>Ver más especialistas ({list.length - visibles})</span><span className="btn-arrow" aria-hidden="true"><Icon name="plus" /></span>
                     </button>
                   </div>
                 )}

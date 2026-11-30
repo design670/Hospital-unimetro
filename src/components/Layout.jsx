@@ -103,8 +103,8 @@ export default function Layout() {
           <div className="wrap sh-topbar-in">
             <span className="sh-topbar-info"><span className="pulse" />Urgencias abiertas las 24 horas · {SITE.address}</span>
             <div className="sh-actions">
-              <Link className="sh-pill blue" to="/solicitar-cita"><span><span className="sh-long">Solicitar </span>cita</span><Icon name="arrow" /></Link>
-              <Link className="sh-pill red" to="/urgencias"><span>Urgencias<span className="sh-long"> 24 h</span></span><Icon name="arrow" /></Link>
+              <Link className="sh-pill blue" to="/solicitar-cita"><span><span className="sh-long">Solicitar </span>cita</span><span className="sh-arrow" aria-hidden="true"><Icon name="arrow" /></span></Link>
+              <Link className="sh-pill red" to="/urgencias"><span>Urgencias<span className="sh-long"> 24 h</span></span><span className="sh-arrow" aria-hidden="true"><Icon name="arrow" /></span></Link>
             </div>
           </div>
         </div>
@@ -180,7 +180,7 @@ export default function Layout() {
             </a>
             <div className="mo-actions" style={{ '--i': OV_LINKS.length + 2 }}>
               <Link className="btn btn-white btn-cta" to="/solicitar-cita" onClick={close}><span>Solicitar cita</span><BtnArrow /></Link>
-              <Link className="btn btn-alert" to="/urgencias" onClick={close}><Icon name="siren" /><span>Urgencias 24 h</span></Link>
+              <Link className="btn btn-alert btn-cta" to="/urgencias" onClick={close}><span>Urgencias 24 h</span><BtnArrow /></Link>
             </div>
             <div className="mo-meta" style={{ '--i': OV_LINKS.length + 3 }}>
               <span><Icon name="pin" />{SITE.address}</span>

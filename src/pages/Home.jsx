@@ -14,14 +14,16 @@ const NECESIDADES = [
 ]
 
 const SERVICIOS = [
-  { icon: 'siren', t: 'Urgencias', d: 'Atención inmediata, las 24 horas.', id: 'urgencias' },
-  { icon: 'bed', t: 'Hospitalización', d: 'Para adultos y niños, con acompañamiento a ti y a tu familia.', id: 'hospitalizacion' },
-  { icon: 'pulse', t: 'Cuidado intensivo', d: 'Cuidado intensivo e intermedio para adultos.', id: 'cuidado-intensivo' },
-  { icon: 'scalpel', t: 'Cirugía', d: 'Cirugía general y de distintas especialidades.', id: 'cirugia' },
-  { icon: 'baby', t: 'Parto y salud de la mujer', d: 'Atención del parto y consulta de ginecobstetricia.', id: 'parto' },
-  { icon: 'stethoscope', t: 'Consulta con especialistas', d: 'Distintas áreas médicas, de lunes a viernes.', id: 'especialistas' },
-  { icon: 'microscope', t: 'Diagnóstico y terapias', d: 'Laboratorio, imágenes diagnósticas, terapias y rehabilitación.', id: 'diagnostico' },
-  { icon: 'syringe', t: 'Vacunación', d: 'Protege tu salud y la de tu familia.', id: 'vacunacion' },
+  // img: las de /img/servicios son las propias del servicio; las de /img/banners son provisionales
+  // (no hay foto de UCI, parto ni vacunación todavía; ver IMAGENES-PENDIENTES.md).
+  { icon: 'siren', t: 'Urgencias', d: 'Atención inmediata, las 24 horas.', id: 'urgencias', img: '/img/servicios/urgencias.webp' },
+  { icon: 'bed', t: 'Hospitalización', d: 'Para adultos y niños, con acompañamiento a ti y a tu familia.', id: 'hospitalizacion', img: '/img/servicios/hospitalizacion.webp' },
+  { icon: 'pulse', t: 'Cuidado intensivo', d: 'Cuidado intensivo e intermedio para adultos.', id: 'cuidado-intensivo', img: '/img/banners/hero-urgencias.jpg' },
+  { icon: 'scalpel', t: 'Cirugía', d: 'Cirugía general y de distintas especialidades.', id: 'cirugia', img: '/img/servicios/cirugia.webp' },
+  { icon: 'baby', t: 'Parto y salud de la mujer', d: 'Atención del parto y consulta de ginecobstetricia.', id: 'parto', img: '/img/banners/hero-pacientes.jpg' },
+  { icon: 'stethoscope', t: 'Consulta con especialistas', d: 'Distintas áreas médicas, de lunes a viernes.', id: 'especialistas', img: '/img/servicios/especialistas.webp' },
+  { icon: 'microscope', t: 'Diagnóstico y terapias', d: 'Laboratorio, imágenes diagnósticas, terapias y rehabilitación.', id: 'diagnostico', img: '/img/servicios/diagnostico.webp' },
+  { icon: 'syringe', t: 'Vacunación', d: 'Protege tu salud y la de tu familia.', id: 'vacunacion', img: '/img/banners/hero-equipo.jpg' },
 ]
 
 export default function Home() {
@@ -29,31 +31,26 @@ export default function Home() {
   return (
     <>
       {/* 1 · Portada */}
-      <section className="hero frame grad on-blue">
+      {/* Fondo: fachada con el cielo extendido hacia arriba para que el texto quede sobre el cielo */}
+      <section className="hero frame hero-sky on-blue" role="img" aria-label="Fachada del Hospital Regional Universitario Metropolitano">
         <div className="wrap">
           <h1>Atención médica especializada, cercana <span className="soft">y humana en Barranquilla</span></h1>
           <p className="lead">Urgencias las 24 horas, cirugía, hospitalización y consulta con especialistas, con el respaldo de la Universidad Metropolitana.</p>
           <div className="btn-row">
             <BtnCita variant="white" />
-            <Link className="btn btn-glass hero-secondary" to="/urgencias"><span>Urgencias 24 horas</span></Link>
+            <Btn to="/urgencias" variant="outline-white">Urgencias 24 horas</Btn>
           </div>
+        </div>
+      </section>
 
-          <div className="hero-stage">
-            <img className="hero-photo" src="/img/banners/hero-fachada.jpg" alt="Fachada del Hospital Regional Universitario Metropolitano" />
-            <div className="glass float-chip c1">
-              <span className="ic"><Icon name="graduation" /></span>
-              <span>Hospital universitario<br />Universidad Metropolitana</span>
-            </div>
-            <div className="glass float-chip c2">
-              <span className="ic" style={{ background: 'var(--alert)' }}><Icon name="siren" /></span>
-              <span><span className="big">24 h</span>Urgencias abiertas</span>
-            </div>
-          </div>
-
-          {/* 2 · Franja de horarios */}
-          <div className="hours-row" aria-label="Horarios">
-            <div className="glass hours-card"><span className="ic"><Icon name="clock" /></span><div><b>Las 24 horas</b><span>Urgencias, hospitalización, cirugía y cuidado intensivo</span></div></div>
-            <div className="glass hours-card"><span className="ic"><Icon name="calendar" /></span><div><b>Consulta externa</b><span>Lunes a viernes, de 7:00 a. m. a 7:00 p. m.</span></div></div>
+      {/* 2 · Franja de datos, en una sola fila después del hero */}
+      <section className="hero-facts-wrap">
+        <div className="wrap">
+          <div className="hero-facts" aria-label="Datos del hospital">
+            <div className="hours-card"><span className="ic"><Icon name="graduation" /></span><div><b>Hospital universitario</b><span>Universidad Metropolitana</span></div></div>
+            <div className="hours-card"><span className="ic alert"><Icon name="siren" /></span><div><b>24 h</b><span>Urgencias abiertas</span></div></div>
+            <div className="hours-card"><span className="ic"><Icon name="clock" /></span><div><b>Las 24 horas</b><span>Urgencias, hospitalización, cirugía y cuidado intensivo</span></div></div>
+            <div className="hours-card"><span className="ic"><Icon name="calendar" /></span><div><b>Consulta externa</b><span>Lunes a viernes, de 7:00 a. m. a 7:00 p. m.</span></div></div>
           </div>
         </div>
       </section>
@@ -126,13 +123,17 @@ export default function Home() {
       <section className="section bg-neutral">
         <div className="wrap">
           <div className="section-head"><h2>Todo lo que necesitas, <em>en un mismo hospital</em></h2></div>
-          <div className="grid g-4">
+          <div className="talk-grid">
             {SERVICIOS.map((s, i) => (
-              <Link key={s.t} to={`/servicios#${s.id}`} className="card svc-card">
-                <span className="num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="ico"><Icon name={s.icon} /></span>
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
+              <Link key={s.t} to={`/servicios#${s.id}`} className={`talk-card ${i % 2 ? 'blue on-blue' : ''}`}>
+                <div className="talk-media">
+                  <img src={s.img} alt="" loading="lazy" />
+                </div>
+                <div className="talk-body">
+                  <h3>{s.t}</h3>
+                  <p>{s.d}</p>
+                  <span className="talk-more" aria-hidden="true">Ver más<span className="talk-arrow"><Icon name="arrow" /></span></span>
+                </div>
               </Link>
             ))}
           </div>
@@ -143,7 +144,7 @@ export default function Home() {
       {/* 5 · Hospital universitario */}
       <section className="section">
         <div className="wrap split media-first">
-          <Ph label="Fotografía real: estudiantes y residentes con su docente" style={{ minHeight: 480 }} />
+          <img className="split-photo" src="/img/banners/docencia-alianza.jpg" alt="Docente revisando un caso en una tableta con estudiantes y residentes en el hospital" loading="lazy" style={{ minHeight: 480 }} />
           <div>
             <h2>Un hospital universitario, <em>con atención supervisada</em></h2>
             <p className="lead">El HUM y la Universidad Metropolitana trabajan juntos en la atención de los pacientes, la formación de profesionales de la salud, la investigación y la proyección social.</p>

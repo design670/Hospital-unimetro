@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
 import { usePage, PageHero, BtnCita, BtnLlegar, Dato, TelUrgencias, AvisoUrgencia } from '../components/ui.jsx'
 import { SITE } from '../site.js'
@@ -27,11 +28,24 @@ export default function Contacto() {
       <section className="section tight">
         <div className="wrap">
           <div className="section-head"><h2>¿Con quién quieres <em>hablar</em>?</h2></div>
-          <div className="grid g-4">
-            <div className="card"><span className="ico"><Icon name="calendar" /></span><h3>Citas</h3><p>WhatsApp {SITE.whatsapp}<br /><a href={`mailto:${SITE.citas}`} style={{ color: 'var(--blue)', fontWeight: 600 }}>{SITE.citas}</a></p></div>
-            <div className="card urgent"><span className="ico"><Icon name="siren" /></span><h3>Urgencias</h3><p><TelUrgencias /> · abierta las 24 horas</p></div>
-            <div className="card"><span className="ico"><Icon name="chat" /></span><h3>Atención al usuario (SIAU)</h3><p><a href={`mailto:${SITE.siau}`} style={{ color: 'var(--blue)', fontWeight: 600 }}>{SITE.siau}</a></p></div>
-            <div className="card"><span className="ico"><Icon name="handshake" /></span><h3>EPS, empresas y médicos remitentes</h3><p><Dato>correo y teléfono comercial</Dato></p></div>
+          <div className="talk-grid">
+            {[
+              { to: '/solicitar-cita', img: '/img/banners/hero-cita.jpg', title: 'Citas', body: <>WhatsApp {SITE.whatsapp}<br /><a href={`mailto:${SITE.citas}`}>{SITE.citas}</a></> },
+              { to: '/urgencias', img: '/img/banners/hero-urgencias.jpg', title: 'Urgencias', body: <><TelUrgencias /><br />Abierta las 24 horas</>, blue: true },
+              { to: '/atencion-al-usuario', img: '/img/banners/hero-atencion.jpg', title: 'Atención al usuario (SIAU)', body: <a href={`mailto:${SITE.siau}`}>{SITE.siau}</a> },
+              { to: '/aliados', img: '/img/banners/hero-aliados.jpg', title: 'EPS, empresas y médicos remitentes', body: <Dato>correo y teléfono comercial</Dato>, blue: true },
+            ].map((c) => (
+              <article key={c.to} className={`talk-card ${c.blue ? 'blue on-blue' : ''}`}>
+                <div className="talk-media">
+                  <img src={c.img} alt="" loading="lazy" />
+                </div>
+                <div className="talk-body">
+                  <h3><Link to={c.to} className="talk-link">{c.title}</Link></h3>
+                  <p>{c.body}</p>
+                  <span className="talk-more" aria-hidden="true">Ver más<span className="talk-arrow"><Icon name="arrow" /></span></span>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

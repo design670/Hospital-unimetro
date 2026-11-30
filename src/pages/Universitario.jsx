@@ -16,7 +16,7 @@ export default function Universitario() {
             <p className="lead">La Universidad Metropolitana aporta formación, investigación y talento académico. El HUM aporta los escenarios clínicos donde se aprende con la práctica.</p>
             <p>Juntos desarrollamos la docencia, la atención, la investigación, la extensión y la proyección social, cada institución dentro de sus competencias.</p>
           </div>
-          <Ph label="Fotografía real: docencia en el hospital" />
+          <img className="split-photo" src="/img/banners/docencia-alianza.jpg" alt="Docente revisando un caso en una tableta con estudiantes de medicina en el hospital" loading="lazy" />
         </div>
       </section>
 

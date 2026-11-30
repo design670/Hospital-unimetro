@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
 import { usePage, PageHero, BtnCita, Btn, Ph, Dato } from '../components/ui.jsx'
 import { SITE } from '../site.js'
@@ -10,7 +11,7 @@ export default function Quienes() {
 
       <section className="section">
         <div className="wrap split">
-          <Ph label="Fotografía real: fachada o equipo del HUM" />
+          <img className="split-photo" src="/img/banners/hero-fachada.jpg" alt="Fachada del Hospital Regional Universitario Metropolitano en Barranquilla" loading="lazy" />
           <div>
             <p className="lead" style={{ color: 'var(--ink)', fontSize: 'clamp(1.15rem,1.8vw,1.4rem)', lineHeight: 1.55 }}>El Hospital Regional Universitario Metropolitano (HUM) es una institución de salud de Barranquilla.</p>
             <p>Atendemos urgencias, partos, hospitalización de adultos y niños, cuidado intensivo e intermedio, cirugía, consulta con especialistas, apoyo diagnóstico, terapias, rehabilitación y vacunación. Trabajamos de la mano con la Universidad Metropolitana.</p>
@@ -21,10 +22,23 @@ export default function Quienes() {
       <section className="section tight">
         <div className="wrap">
           <div className="section-head"><h2>Nuestra forma <em>de cuidar</em></h2></div>
-          <div className="grid g-3">
-            <div className="card"><span className="ico"><Icon name="heart" /></span><h3>Atención humana.</h3><p>Te escuchamos, te explicamos y te acompañamos a ti y a tu familia.</p></div>
-            <div className="card"><span className="ico"><Icon name="shield" /></span><h3>Atención segura.</h3><p>Cuidamos tu seguridad en cada servicio y en cada procedimiento.</p></div>
-            <div className="card"><span className="ico"><Icon name="graduation" /></span><h3>Atención con formación.</h3><p>Aprendemos y mejoramos junto con la Universidad Metropolitana, siempre con supervisión.</p></div>
+          <div className="talk-grid g3">
+            {[
+              { to: '/pacientes', img: '/img/banners/hero-pacientes.jpg', title: 'Atención humana.', body: 'Te escuchamos, te explicamos y te acompañamos a ti y a tu familia.' },
+              { to: '/servicios', img: '/img/banners/hero-servicios.jpg', title: 'Atención segura.', body: 'Cuidamos tu seguridad en cada servicio y en cada procedimiento.', blue: true },
+              { to: '/hospital-universitario', img: '/img/banners/docencia-alianza.jpg', title: 'Atención con formación.', body: 'Aprendemos y mejoramos junto con la Universidad Metropolitana, siempre con supervisión.' },
+            ].map((c) => (
+              <article key={c.to} className={`talk-card ${c.blue ? 'blue on-blue' : ''}`}>
+                <div className="talk-media">
+                  <img src={c.img} alt="" loading="lazy" />
+                </div>
+                <div className="talk-body">
+                  <h3><Link to={c.to} className="talk-link">{c.title}</Link></h3>
+                  <p>{c.body}</p>
+                  <span className="talk-more" aria-hidden="true">Ver más<span className="talk-arrow"><Icon name="arrow" /></span></span>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

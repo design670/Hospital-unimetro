@@ -20,14 +20,14 @@ export function usePage(title, description) {
 /** Flecha en círculo al final del CTA principal (estilo del proyecto). */
 export const BtnArrow = () => <span className="btn-arrow" aria-hidden="true"><Icon name="arrow" /></span>
 
-const CTA = ['primary', 'white']
+/* Todos los CTA usan la píldora con flecha en círculo, en azul o en blanco.
+   ghost → blanco con borde; glass / outline-white → blanco translúcido sobre fondos de color; dark → azul. */
+const VARIANTE = { ghost: 'white btn-line', dark: 'primary', glass: 'outline-white', 'outline-white': 'outline-white' }
 
 export function Btn({ to, href, variant = 'primary', icon, children, className = '', ...rest }) {
-  const cta = CTA.includes(variant)
-  const cls = `btn btn-${variant} ${cta ? 'btn-cta' : ''} ${className}`.trim()
-  const inner = cta
-    ? <><span>{children}</span><BtnArrow /></>
-    : <>{icon && <Icon name={icon} />}<span>{children}</span></>
+  const v = VARIANTE[variant] || variant
+  const cls = `btn btn-${v} btn-cta ${className}`.trim()
+  const inner = <><span>{children}</span><BtnArrow /></>
   if (to) return <Link className={cls} to={to} {...rest}>{inner}</Link>
   const ext = href && /^https?:/.test(href)
   return <a className={cls} href={href} {...(ext ? { target: '_blank', rel: 'noreferrer' } : {})} {...rest}>{inner}</a>
