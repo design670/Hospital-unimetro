@@ -225,7 +225,7 @@ export default function Layout() {
                 <p className="lead">Pide tu cita o conoce cómo el HUM y la Universidad Metropolitana trabajan juntos por tu salud.</p>
                 <div className="btn-row">
                   <BtnCita variant="white" />
-                  <Btn to="/hospital-universitario" variant="glass" icon="graduation">Hospital universitario</Btn>
+                  <Btn to="/quienes-somos#hospital-universitario" variant="glass" icon="graduation">Hospital universitario</Btn>
                 </div>
               </div>
               <img className="closing-img" src="/img/banners/cierre-cita.webp" alt="" loading="lazy" />

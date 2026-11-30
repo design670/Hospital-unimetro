@@ -149,7 +149,7 @@ export default function Home() {
             <h2>Un hospital universitario, <em>con atención supervisada</em></h2>
             <p className="lead">El HUM y la Universidad Metropolitana trabajan juntos en la atención de los pacientes, la formación de profesionales de la salud, la investigación y la proyección social.</p>
             <p>Los estudiantes y residentes participan en la atención siempre bajo la supervisión de profesionales de la salud.</p>
-            <div className="btn-row"><Btn to="/hospital-universitario" icon="graduation">Conoce la alianza</Btn></div>
+            <div className="btn-row"><Btn to="/quienes-somos#hospital-universitario" icon="graduation">Conoce la alianza</Btn></div>
           </div>
         </div>
       </section>

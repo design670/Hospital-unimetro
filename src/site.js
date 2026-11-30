@@ -21,7 +21,6 @@ export const MENU = [
   { to: '/servicios', label: 'Servicios y especialidades' },
   { to: '/equipo-medico', label: 'Equipo médico' },
   { to: '/pacientes', label: 'Pacientes' },
-  { to: '/hospital-universitario', label: 'Hospital universitario' },
   { to: '/aliados', label: 'EPS y empresas' },
   { to: '/quienes-somos', label: 'Quiénes somos' },
 ]
@@ -30,7 +29,7 @@ export const FOOTER_LINKS = [
   { to: '/servicios', label: 'Servicios y especialidades' },
   { to: '/equipo-medico', label: 'Equipo médico' },
   { to: '/pacientes', label: 'Pacientes y visitantes' },
-  { to: '/hospital-universitario', label: 'Hospital universitario' },
+  { to: '/quienes-somos#hospital-universitario', label: 'Hospital universitario' },
   { to: '/aliados', label: 'EPS, empresas y remitentes' },
   { to: '/quienes-somos', label: 'Quiénes somos' },
   { to: '/atencion-al-usuario', label: 'Atención al usuario' },
