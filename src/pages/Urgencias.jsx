@@ -1,9 +1,7 @@
 import Icon from '../components/Icon.jsx'
-import { usePage, PageHero, BtnCita, BtnLlegar, Btn, TelUrgencias, Check, AvisoInformativo } from '../components/ui.jsx'
+import { usePage, PageHero, BtnLlegar, TelUrgencias, Check } from '../components/ui.jsx'
 import { SITE } from '../site.js'
 
-// Pendiente: el teléfono de Urgencias. Cuando llegue, reemplazar href="#" por tel:+57...
-const TEL_URG_HREF = '#'
 
 export default function Urgencias() {
   usePage('Urgencias 24 horas en Barranquilla | HUM', 'Servicio de urgencias del HUM en Barranquilla, abierto las 24 horas. Conoce cuándo acudir, qué llevar y cómo llegar.')
@@ -15,7 +13,6 @@ export default function Urgencias() {
           <li><Icon name="phone" /><span>Teléfono: <TelUrgencias /></span></li>
         </ul>
         <div className="btn-row">
-          <Btn href={TEL_URG_HREF} variant="white" icon="phone">Llamar a Urgencias</Btn>
           <BtnLlegar variant="outline-white" />
         </div>
       </PageHero>
@@ -28,8 +25,6 @@ export default function Urgencias() {
           </div>
           <div className="panel" style={{ borderColor: '#f3c6cc' }}>
             <Check variant="alert" items={['Dificultad para respirar', 'Dolor fuerte en el pecho', 'Pérdida del conocimiento o desmayo', 'Convulsiones', 'Sangrado que no se detiene', 'Heridas, quemaduras o fracturas graves', 'Fiebre muy alta, sobre todo en niños pequeños', 'Dolor intenso y repentino']} />
-            <p style={{ marginTop: 24 }}>Si tu malestar no es urgente, puedes solicitar una cita.</p>
-            <BtnCita variant="ghost" />
           </div>
         </div>
       </section>
@@ -37,11 +32,13 @@ export default function Urgencias() {
       <section className="section bg-neutral">
         <div className="wrap content-grid">
           <div className="panel">
+            <img className="panel-photo" src="/img/urgencias/que-llevar.webp" alt="Médico y enfermera del HUM revisando información en una tableta" loading="lazy" />
             <h3>Qué llevar</h3>
             <Check items={['Documento de identidad', 'Carné de tu EPS, si lo tienes', 'Los medicamentos que tomas, órdenes médicas o exámenes recientes, si los tienes a la mano']} />
             <p>Si no tienes todo a la mano, no te demores en consultar.</p>
           </div>
           <div className="panel">
+            <img className="panel-photo" src="/img/urgencias/atencion.webp" alt="Médicos del HUM valorando a un paciente en su cama" loading="lazy" />
             <h3>Cómo es la atención</h3>
             <ol className="ordered">
               <li>Te recibimos y registramos tus datos.</li>
@@ -58,13 +55,11 @@ export default function Urgencias() {
           <div className="closing alert">
             <div><h2>En una urgencia, no escribas ni llenes formularios: llama o ven directamente.</h2></div>
             <div className="btn-row">
-              <Btn href={TEL_URG_HREF} variant="white" icon="phone">Llamar a Urgencias</Btn>
               <BtnLlegar variant="outline-white" />
             </div>
           </div>
         </div>
       </section>
-      <AvisoInformativo />
     </>
   )
 }

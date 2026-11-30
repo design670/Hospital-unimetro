@@ -91,9 +91,8 @@ export default function Home() {
             {/* Cita: tarjeta de dato grande */}
             <Link to="/solicitar-cita" className="bt bt-d">
               <div className="bt-foot">
-                <p className="bt-big">3 pasos</p>
                 <h3>Quiero pedir una cita.</h3>
-                <p>Por WhatsApp, llamada o formulario.</p>
+                <p>En 3 pasos, por WhatsApp, llamada o formulario.</p>
                 <span className="link-arrow">Solicitar cita<Icon name="arrow" /></span>
               </div>
             </Link>
