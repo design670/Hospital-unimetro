@@ -1603,3 +1603,7 @@ section[id] { scroll-margin-top: 150px; }
 
 /* Urgencias: foto del personal en las tarjetas «Qué llevar» y «Cómo es la atención» */
 .panel-photo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; margin-bottom: 26px; }
+
+/* Franja: mismo interlineado en todos los puntos */
+.hero-facts .hours-card b + span { display: block; line-height: 1.45; }
+.hero-facts .hours-card b + span.fact-lines { display: flex; }
