@@ -60,6 +60,7 @@ export default function Layout() {
   const { pathname, hash } = useLocation()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [ddClosed, setDdClosed] = useState(false)
   const [overHero, setOverHero] = useState(true)
   const headerRef = useRef(null)
   const closeRef = useRef(null)
@@ -80,6 +81,24 @@ export default function Layout() {
     on(); window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [])
+  // Al hacer scroll se cierran los desplegables del menú (aunque el enlace tenga el foco o el
+  // puntero siga encima); vuelven a abrirse cuando el puntero se mueve sobre el menú.
+  useEffect(() => {
+    const h = headerRef.current
+    if (!h) return
+    const hide = () => {
+      if (h.contains(document.activeElement)) document.activeElement.blur()
+      setDdClosed(true)
+    }
+    const show = () => setDdClosed(false)
+    window.addEventListener('scroll', hide, { passive: true })
+    h.addEventListener('pointermove', show)
+    h.addEventListener('focusin', show)
+    return () => {
+      window.removeEventListener('scroll', hide)
+      h.removeEventListener('pointermove', show); h.removeEventListener('focusin', show)
+    }
+  }, [])
   useEffect(() => {
     document.documentElement.classList.toggle('menu-open', open)
     document.body.style.overflow = open ? 'hidden' : ''
@@ -97,7 +116,7 @@ export default function Layout() {
   return (
     <>
       {/* Encabezado sobre la portada: logo · accesos rápidos · menú con mega-menú de Servicios */}
-      <header ref={headerRef} className={`site-header ${overHero ? 'over-hero' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
+      <header ref={headerRef} className={`site-header ${overHero ? 'over-hero' : ''} ${scrolled ? 'is-scrolled' : ''} ${ddClosed ? 'dd-closed' : ''}`}>
         {/* Barra azul fija de borde a borde con los accesos rápidos */}
         <div className="sh-topbar">
           <div className="wrap sh-topbar-in">

@@ -23,6 +23,9 @@ export function useCurtain(key) {
       if (!next) return
       const p = 1 - next.getBoundingClientRect().top / window.innerHeight
       hero.style.setProperty('--cover', Math.min(1, Math.max(0, p)).toFixed(3))
+      // Ya cubierta del todo, la portada se oculta: así su borde no asoma como una línea fina
+      // entre secciones (rendijas de medio píxel al redondear).
+      hero.style.visibility = next.getBoundingClientRect().top < -2 ? 'hidden' : ''
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint) }
 
@@ -34,14 +37,14 @@ export function useCurtain(key) {
       ro.disconnect(); cancelAnimationFrame(raf)
       window.removeEventListener('resize', fit); window.removeEventListener('scroll', onScroll)
       hero.classList.remove('is-curtain'); next?.classList.remove('curtain-edge')
-      hero.style.removeProperty('--hero-top'); hero.style.removeProperty('--cover')
+      hero.style.removeProperty('--hero-top'); hero.style.removeProperty('--cover'); hero.style.visibility = ''
     }
   }, [key])
 }
 
 const REVEAL = [
   '.section-head', '.card', '.bt', '.band', '.split > *', '.svc-block', '.panel', '.faq details', '.doc-card',
-  '.step', '.duo > *', '.kv', '.map-wrap', '.big-panel', '.form-card', '.carousel', '.legal .item', '.search-bar',
+  '.duo > *', '.kv', '.map-wrap', '.big-panel', '.form-card', '.carousel', '.legal .item', '.search-bar',
 ].join(', ')
 
 /** Fundido hacia arriba de los bloques al entrar en pantalla (escalonado entre hermanos). */
@@ -60,6 +63,14 @@ export function useReveal(key) {
       while (s && i < 5) { if (s.classList.contains('rv')) i++; s = s.previousElementSibling }
       el.style.setProperty('--rv-d', `${i * 80}ms`)
     }
+    // Pasos numerados: animación propia (tarjetas que suben en secuencia y número que aparece)
+    const steps = [...main.querySelectorAll('.steps')]
+    steps.forEach((s) => s.classList.add('anim-ready'))
+    const ioSteps = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); ioSteps.unobserve(e.target) }
+    }, { threshold: 0.25 })
+    steps.forEach((s) => ioSteps.observe(s))
+
     const timers = []
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -72,7 +83,8 @@ export function useReveal(key) {
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
     els.forEach((el) => io.observe(el))
     return () => {
-      io.disconnect(); timers.forEach(clearTimeout)
+      io.disconnect(); ioSteps.disconnect(); timers.forEach(clearTimeout)
+      steps.forEach((s) => s.classList.remove('anim-ready', 'is-in'))
       els.forEach((el) => { el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rv-d') })
     }
   }, [key])
