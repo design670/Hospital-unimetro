@@ -45,3 +45,8 @@ mismos retratos de IA, con el fondo quitado. Reemplazar por fotos reales recorta
 - Los formularios validan en el navegador y muestran el mensaje de envío, pero no envían a ningún lado: falta conectar el destino (correo o CRM).
 - El banner de cookies solo guarda la elección; falta la configuración real cuando Jurídica defina las cookies.
 
+
+## Quiénes somos: textos de muestra (2026-11-30)
+Misión, visión, principios y valores, política de calidad y seguridad del paciente, certificaciones,
+NIT (800.123.456-7) y naturaleza jurídica están INVENTADOS para el prototipo, a pedido de la agencia.
+Reemplazar por los textos oficiales del HUM antes de publicar (en especial el NIT y las certificaciones).

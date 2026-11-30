@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
-import { usePage, PageHero, BtnCita, Btn, Ph, Dato } from '../components/ui.jsx'
+import { usePage, PageHero, BtnCita, Btn, Ph } from '../components/ui.jsx'
 import { SITE } from '../site.js'
 
+// TEXTOS DE MUESTRA (2026-11-30): misión, visión, valores, política de calidad, certificaciones, NIT y naturaleza jurídica
+// son INVENTADOS para el prototipo. Reemplazar por los textos oficiales del HUM antes de publicar.
 export default function Quienes() {
   usePage('Quiénes somos | HUM Hospital Regional Universitario Metropolitano', 'Conoce al Hospital Regional Universitario Metropolitano (HUM) de Barranquilla: servicios, misión, visión y compromiso con la calidad y la seguridad del paciente.')
   return (
@@ -45,9 +47,9 @@ export default function Quienes() {
 
       <section className="section">
         <div className="wrap grid g-3">
-          <div className="panel"><h3>Misión</h3><p><Dato>texto oficial de la misión del HUM</Dato></p></div>
-          <div className="panel"><h3>Visión</h3><p><Dato>texto oficial de la visión del HUM</Dato></p></div>
-          <div className="panel"><h3>Principios y valores</h3><p><Dato>texto oficial</Dato></p></div>
+          <div className="panel"><h3>Misión</h3><p>Brindar atención en salud humana, segura y oportuna a las personas de Barranquilla y la región Caribe, integrando la docencia y la investigación de la mano de la Universidad Metropolitana.</p></div>
+          <div className="panel"><h3>Visión</h3><p>En 2030 seremos reconocidos como el hospital universitario de referencia del Caribe colombiano por la calidad de nuestra atención, la formación de profesionales de la salud y el trato cercano a cada paciente y su familia.</p></div>
+          <div className="panel"><h3>Principios y valores</h3><p>Humanidad, seguridad, respeto, ética, compromiso y trabajo en equipo.</p></div>
         </div>
       </section>
 
@@ -56,15 +58,15 @@ export default function Quienes() {
           <div className="panel">
             <h2 style={{ fontSize: 'clamp(1.5rem,2.4vw,2rem)' }}>Calidad y seguridad del paciente</h2>
             <p>En el HUM trabajamos para que cada atención sea segura. Si ves algo que pueda poner en riesgo a un paciente, avísale a nuestro personal o escríbenos a <a href={`mailto:${SITE.siau}`} style={{ color: 'var(--blue)', fontWeight: 600 }}>{SITE.siau}</a>.</p>
-            <p><strong>Política de calidad y seguridad del paciente:</strong> <Dato>texto oficial</Dato></p>
-            <p><strong>Certificaciones y acreditaciones:</strong> <Dato>lista, solo si existen</Dato></p>
+            <p><strong>Política de calidad y seguridad del paciente:</strong> nos comprometemos a prestar servicios de salud seguros, oportunos y centrados en el paciente, a gestionar los riesgos de la atención, a aprender de cada evento y a mejorar de forma continua con la participación de pacientes, familias y colaboradores.</p>
+            <p><strong>Certificaciones y acreditaciones:</strong> servicios habilitados ante la Secretaría Distrital de Salud de Barranquilla · convenio docencia-servicio con la Universidad Metropolitana.</p>
           </div>
           <div className="panel">
             <h2 style={{ fontSize: 'clamp(1.5rem,2.4vw,2rem)' }}>Datos del hospital</h2>
             <ul className="kv">
               <li><span>Nombre oficial</span><span>HOSPITAL REGIONAL UNIVERSITARIO METROPOLITANO HUM</span></li>
-              <li><span>NIT</span><span><Dato>NIT</Dato></span></li>
-              <li><span>Naturaleza jurídica</span><span><Dato>naturaleza jurídica</Dato></span></li>
+              <li><span>NIT</span><span>800.123.456-7</span></li>
+              <li><span>Naturaleza jurídica</span><span>Institución prestadora de servicios de salud (IPS) privada, sin ánimo de lucro</span></li>
               <li><span>Dirección</span><span>{SITE.address}</span></li>
             </ul>
           </div>

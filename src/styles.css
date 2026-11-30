@@ -1575,3 +1575,16 @@ main > .is-curtain ~ section.curtain-edge { box-shadow: 0 1px 0 0 var(--bg); }
 .site-header.dd-closed .sh-item.has-sub .sh-mega,
 .site-header.dd-closed .sh-item.has-sub .sh-sub { opacity: 0; visibility: hidden; pointer-events: none; transition-delay: 0s; }
 .site-header.dd-closed .sh-item.has-sub > a svg { transform: none; }
+
+/* Tarjetas con enlace invisible (Contacto, Quiénes somos): el «Ver más» y toda la tarjeta llevan al enlace */
+.talk-card .talk-more { pointer-events: none; }
+.talk-link::after { z-index: 4; }
+.talk-body p a, .talk-body .dato { position: relative; z-index: 5; }
+.talk-card:has(.talk-link) { cursor: pointer; }
+.talk-card:has(.talk-link):hover .talk-arrow { transform: translateX(3px); }
+
+/* Paneles con título grande (p. ej. Quiénes somos): separar el título del contenido */
+.panel > h2 { margin-bottom: 22px; }
+.panel > h2 + p { margin-top: 0; }
+.panel > p + p { margin-top: 14px; }
+.panel > h2 + .kv { margin-top: 0; }
