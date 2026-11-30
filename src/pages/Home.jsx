@@ -47,10 +47,10 @@ export default function Home() {
       <section className="hero-facts-wrap">
         <div className="wrap">
           <div className="hero-facts" aria-label="Datos del hospital">
-            <div className="hours-card"><span className="ic"><Icon name="graduation" /></span><div><b>Hospital universitario</b><span>Universidad Metropolitana</span></div></div>
-            <div className="hours-card"><span className="ic alert"><Icon name="siren" /></span><div><b>24 h</b><span>Urgencias abiertas</span></div></div>
+            <div className="hours-card"><span className="ic"><Icon name="phone" /></span><div><b>Atención al paciente</b><span className="fact-lines"><a href={`mailto:${SITE.siau}`}>{SITE.siau}</a><a href={`tel:+57${SITE.whatsapp.replace(/ /g, "")}`}>{SITE.whatsapp}</a></span></div></div>
+            <div className="hours-card"><span className="ic"><Icon name="stethoscope" /></span><div><b>Especialistas</b><span>Contamos con médicos especialistas en diferentes áreas</span></div></div>
             <div className="hours-card"><span className="ic"><Icon name="clock" /></span><div><b>Las 24 horas</b><span>Urgencias, hospitalización, cirugía y cuidado intensivo</span></div></div>
-            <div className="hours-card"><span className="ic"><Icon name="calendar" /></span><div><b>Consulta externa</b><span>Lunes a viernes, de 7:00 a. m. a 7:00 p. m.</span></div></div>
+            <div className="hours-card"><span className="ic"><Icon name="calendar" /></span><div><b>Horarios de atención</b><span className="fact-lines"><span>Consulta externa: lunes a viernes</span><span>De 7:00 a. m. a 7:00 p. m.</span></span></div></div>
           </div>
         </div>
       </section>
